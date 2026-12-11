@@ -1,11 +1,28 @@
+# MOPSTER
+
+Web aplikacija za organizaciju i upravljanje poslovanjem firmi koje pružaju usluge čišćenja.
+Klijent šalje zahtjev za čišćenje → admin dodjeljuje radnika i termin → radnik bilježi start/stop → klijent ocjenjuje uslugu.
+
+## Uloge
+
+- Admin (IsAdmin = true): obrađuje zahtjeve, dodjeljuje poslove, Dashboard, Settings
+- Worker (IsEmployee = true): vidi svoje poslove, bilježi početak i kraj rada
+- Client (bez flagova): unosi objekte, šalje zahtjeve, ocjenjuje poslove
+
+## Dokumentacija
+
+ER dijagram i screenshotovi sličnih aplikacija nalaze se u folderu `dokumenti`.
+
+---
+
 # Market – starter projekat za seminarski rad (RS1 2026/27)
 
 Starter je kompletna aplikacija na kojoj radite seminarski rad:
 
-| Folder | Sadržaj |
-|---|---|
-| [`Market.Backend/`](Market.Backend/) | ASP.NET Core Web API, .NET 10, Clean Architecture, CQRS (MediatR), FluentValidation, EF Core (SQL Server), JWT + refresh tokeni |
-| [`Market.Frontend/`](Market.Frontend/) | Angular 21 (NgModules), Angular Material, ngx-translate (bosanski/engleski) |
+| Folder                                 | Sadržaj                                                                                                                         |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| [`Market.Backend/`](Market.Backend/)   | ASP.NET Core Web API, .NET 10, Clean Architecture, CQRS (MediatR), FluentValidation, EF Core (SQL Server), JWT + refresh tokeni |
+| [`Market.Frontend/`](Market.Frontend/) | Angular 21 (NgModules), Angular Material, ngx-translate (bosanski/engleski)                                                     |
 
 Starter sadrži i gotove primjere (korpa, checkout, narudžbe kupca, promocije, upload slike, konvertor valuta…). Ono što vašoj temi ne treba – obrišite. Kod iz startera se ne boduje; boduje se ono što sami napravite.
 
@@ -25,7 +42,7 @@ Jednom na računaru (HTTPS certifikat za localhost):
 dotnet dev-certs https --trust
 ```
 
-Pokretanje iz foldera `starter/Market.Backend`:
+Pokretanje iz foldera `Market.Backend`:
 
 ```bash
 dotnet run --project Market.API --launch-profile https
@@ -40,7 +57,7 @@ U Visual Studiju: startup projekat `Market.API`, profil `https` (prvi u listi).
 
 ## Pokretanje frontenda
 
-Iz foldera `starter/Market.Frontend`:
+Iz foldera `Market.Frontend`:
 
 ```bash
 npm ci
@@ -53,32 +70,32 @@ Ako HTTPS certifikat ne radi, pokrenite backend s profilom `http` i u `src/envir
 
 ## Korisnici (demo podaci)
 
-| Email | Lozinka | Uloga |
-|---|---|---|
-| `admin@market.local` | `Admin123!` | administrator (`/admin`) |
-| `manager@market.local` | `Manager123!` | menadžer |
-| `employee@market.local` | `Employee123!` | uposlenik |
+| Email                                                                     | Lozinka        | Uloga                         |
+| ------------------------------------------------------------------------- | -------------- | ----------------------------- |
+| `admin@market.local`                                                      | `Admin123!`    | administrator (`/admin`)      |
+| `manager@market.local`                                                    | `Manager123!`  | menadžer                      |
+| `employee@market.local`                                                   | `Employee123!` | uposlenik                     |
 | `nina.bijedic@email.com`, `iris.memic@email.com`, `azra.smajic@email.com` | `Customer123!` | kupci, vlasnici demo narudžbi |
-| `string` | `string` | za Swagger |
-| `test` | `test123` | za testove |
+| `string`                                                                  | `string`       | za Swagger                    |
+| `test`                                                                    | `test123`      | za testove                    |
 
 Administrator nakon prijave ide na `/admin`, svi ostali na `/client`. Novi kupac se može registrovati na `/auth/register` (odmah je prijavljen). Lozinka mora imati najmanje 8 znakova, bar jedno slovo i jednu cifru.
 
 ## Okruženja (environments)
 
-| | Development | Testing | Production |
-|---|---|---|---|
-| Namjena | svakodnevni razvoj | lokalno, ponaša se kao produkcija | server |
-| Backend profil | `https` / `http` | `https-testing` | – |
-| Frontend | `npm start` | `npm run start:testing` | `npm run build` |
-| Baza | `Market2026` | `Market2026_Testing` | iz konfiguracije servera |
-| Demo podaci | da | da | ne |
-| Swagger | da | ne | ne |
-| Detalji greške (stack trace) u odgovoru | da | ne | ne |
-| JWT ključ | `DEV_ONLY_…` | `TESTING_ONLY_…` | tajni ključ u `Jwt__Key` |
-| CORS | `http://localhost:4200` | `http://localhost:4200` | iz konfiguracije servera |
-| Email | ispis u log (`[DEV EMAIL]`) | ispis u log | SMTP (`Email__Smtp__Host`…) |
-| `Frontend:BaseUrl` (link u emailu) | `http://localhost:4200` | `http://localhost:4200` | `Frontend__BaseUrl` |
+|                                         | Development                 | Testing                           | Production                  |
+| --------------------------------------- | --------------------------- | --------------------------------- | --------------------------- |
+| Namjena                                 | svakodnevni razvoj          | lokalno, ponaša se kao produkcija | server                      |
+| Backend profil                          | `https` / `http`            | `https-testing`                   | –                           |
+| Frontend                                | `npm start`                 | `npm run start:testing`           | `npm run build`             |
+| Baza                                    | `Market2026`                | `Market2026_Testing`              | iz konfiguracije servera    |
+| Demo podaci                             | da                          | da                                | ne                          |
+| Swagger                                 | da                          | ne                                | ne                          |
+| Detalji greške (stack trace) u odgovoru | da                          | ne                                | ne                          |
+| JWT ključ                               | `DEV_ONLY_…`                | `TESTING_ONLY_…`                  | tajni ključ u `Jwt__Key`    |
+| CORS                                    | `http://localhost:4200`     | `http://localhost:4200`           | iz konfiguracije servera    |
+| Email                                   | ispis u log (`[DEV EMAIL]`) | ispis u log                       | SMTP (`Email__Smtp__Host`…) |
+| `Frontend:BaseUrl` (link u emailu)      | `http://localhost:4200`     | `http://localhost:4200`           | `Frontend__BaseUrl`         |
 
 **Backend** – `appsettings.json` važi za sva okruženja, a `appsettings.Development.json` / `appsettings.Testing.json` ga dopunjavaju. Connection string za Development je namjerno u `appsettings.json`, da `dotnet ef` i Package Manager Console rade bez podešavanja okruženja.
 
@@ -86,17 +103,17 @@ Produkcija se lokalno ne pokreće: bez pravog ključa (varijabla okruženja `Jwt
 
 **Frontend** – uvijek importujte `environments/environment`:
 
-| Fajl | Kada se koristi |
-|---|---|
-| `src/environments/environment.development.ts` | `npm start` / `ng serve` (API `https://localhost:7100`) |
-| `src/environments/environment.testing.ts` | `npm run start:testing` (optimizovan build kao produkcija, API `https://localhost:7100`) |
-| `src/environments/environment.ts` | `npm run build` (produkcija; `apiUrl` postavite prije objave) |
+| Fajl                                          | Kada se koristi                                                                          |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `src/environments/environment.development.ts` | `npm start` / `ng serve` (API `https://localhost:7100`)                                  |
+| `src/environments/environment.testing.ts`     | `npm run start:testing` (optimizovan build kao produkcija, API `https://localhost:7100`) |
+| `src/environments/environment.ts`             | `npm run build` (produkcija; `apiUrl` postavite prije objave)                            |
 
 Access token se šalje samo na `environment.apiUrl`, nikad na druge domene.
 
 ## Migracije
 
-Iz foldera `starter/Market.Backend` (prvi put `dotnet tool restore` instalira odgovarajuću verziju `dotnet-ef` iz `dotnet-tools.json`):
+Iz foldera `Market.Backend` (prvi put `dotnet tool restore` instalira odgovarajuću verziju `dotnet-ef` iz `dotnet-tools.json`):
 
 ```bash
 dotnet tool restore
@@ -121,32 +138,32 @@ Integracijski testovi koriste in-memory bazu (okruženje `IntegrationTests`).
 
 ## Šta starter sadrži
 
-| Dio | Rute | Ko |
-|---|---|---|
-| Landing (promocije, kategorije, najnoviji proizvodi), pretraga, korpa, checkout, konvertor valuta | `/`, `/search`, `/cart`, `/checkout`, `/converter` | svi (checkout traži prijavu) |
-| Registracija, zaboravljena lozinka, nova lozinka | `/auth/register`, `/auth/forgot-password`, `/auth/reset-password` | svi |
-| Moje narudžbe, moj profil | `/client`, `/client/orders`, `/client/orders/:id`, `/client/profile` | prijavljeni kupac |
-| Kategorije, proizvodi (slika, zalihe), promocije, narudžbe (pregled, promjena statusa, uređivanje stavki), kursna lista, moj profil (`/admin/profile`), prazna stranica za postavke aplikacije (`/admin/settings`) | `/admin/...` | administrator |
+| Dio                                                                                                                                                                                                                | Rute                                                                 | Ko                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- | ---------------------------- |
+| Landing (promocije, kategorije, najnoviji proizvodi), pretraga, korpa, checkout, konvertor valuta                                                                                                                  | `/`, `/search`, `/cart`, `/checkout`, `/converter`                   | svi (checkout traži prijavu) |
+| Registracija, zaboravljena lozinka, nova lozinka                                                                                                                                                                   | `/auth/register`, `/auth/forgot-password`, `/auth/reset-password`    | svi                          |
+| Moje narudžbe, moj profil                                                                                                                                                                                          | `/client`, `/client/orders`, `/client/orders/:id`, `/client/profile` | prijavljeni kupac            |
+| Kategorije, proizvodi (slika, zalihe), promocije, narudžbe (pregled, promjena statusa, uređivanje stavki), kursna lista, moj profil (`/admin/profile`), prazna stranica za postavke aplikacije (`/admin/settings`) | `/admin/...`                                                         | administrator                |
 
 ### Primjeri formi
 
 Svaki obrazac je urađen jednom, na mjestu gdje mu je prirodno (putanje su u `Market.Frontend/src/app/modules/`):
 
-| Obrazac | Gdje |
-|---|---|
-| Forma na stranici (add/edit) sa `BaseFormComponent` | `admin/catalogs/products` |
-| Forma u dijalogu | `admin/catalogs/product-categories/product-category-upsert` |
-| Async validator (jedinstven naziv, poziv API-ja) | `admin/catalogs/products/validators` |
-| Upload slike (provjera tipa i veličine, pregled, brisanje) | `admin/catalogs/products/product-image` |
-| Datepicker + cross-field validator (kraj poslije početka) | `admin/catalogs/promotions/promotion-upsert` |
-| Typed FormArray (master-detail) + upozorenje pri napuštanju nesnimljene forme | `admin/orders/order-edit` |
-| Autocomplete sa serverskom pretragom | `admin/orders/order-edit/product-autocomplete` |
-| Stepper (wizard) | `public/checkout` |
-| Cross-field validator za potvrdu lozinke | `auth/register`, `auth/reset-password`, `account/my-profile` |
-| Dvije nezavisne forme na jednoj stranici | `account/my-profile` |
-| Filteri sačuvani u URL-u + straničenje | `public/search-products` |
-| Greške s backenda po polju | `core/forms/server-errors.ts`, korišteno u svim formama |
-| Prevedene poruke validacije | `shared` komponenta `fit-field-error`, `core/forms/validation-messages.ts` |
+| Obrazac                                                                       | Gdje                                                                       |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Forma na stranici (add/edit) sa `BaseFormComponent`                           | `admin/catalogs/products`                                                  |
+| Forma u dijalogu                                                              | `admin/catalogs/product-categories/product-category-upsert`                |
+| Async validator (jedinstven naziv, poziv API-ja)                              | `admin/catalogs/products/validators`                                       |
+| Upload slike (provjera tipa i veličine, pregled, brisanje)                    | `admin/catalogs/products/product-image`                                    |
+| Datepicker + cross-field validator (kraj poslije početka)                     | `admin/catalogs/promotions/promotion-upsert`                               |
+| Typed FormArray (master-detail) + upozorenje pri napuštanju nesnimljene forme | `admin/orders/order-edit`                                                  |
+| Autocomplete sa serverskom pretragom                                          | `admin/orders/order-edit/product-autocomplete`                             |
+| Stepper (wizard)                                                              | `public/checkout`                                                          |
+| Cross-field validator za potvrdu lozinke                                      | `auth/register`, `auth/reset-password`, `account/my-profile`               |
+| Dvije nezavisne forme na jednoj stranici                                      | `account/my-profile`                                                       |
+| Filteri sačuvani u URL-u + straničenje                                        | `public/search-products`                                                   |
+| Greške s backenda po polju                                                    | `core/forms/server-errors.ts`, korišteno u svim formama                    |
+| Prevedene poruke validacije                                                   | `shared` komponenta `fit-field-error`, `core/forms/validation-messages.ts` |
 
 ### Valute
 
@@ -176,12 +193,12 @@ Keš je podešen, ali ga nijedan handler ne koristi. Dok je `ConnectionStrings:R
 
 Obrišite dio na oba kraja, pa napravite novu migraciju.
 
-| Dio | Backend | Frontend |
-|---|---|---|
-| Valute | `Modules/Finance`, `Entities/Finance`, `Configurations/Finance`, `CurrenciesController`, `CurrencyConverter`, `FrankfurterExchangeRateProvider`, registracije u DI, seed | `core/services/currency`, `api-services/currencies`, `public/converter`, `admin/finance`, izbor valute u headeru; `\| money` zamijenite sa `\| currency` |
-| Promocije | `Modules/Catalog/Promotions`, `PromotionEntity`, konfiguracija, `PromotionsController`, seed | `admin/catalogs/promotions`, `api-services/promotions`, `promotions-carousel` |
-| Korpa i checkout | – (koristi `POST /Orders`) | `core/services/cart`, `public/cart-page`, `public/checkout`, `cart-items`, ikona korpe u headeru |
-| Redis | `Abstractions/Caching`, `Infrastructure/Caching`, paket `Microsoft.Extensions.Caching.StackExchangeRedis` | – |
+| Dio              | Backend                                                                                                                                                                  | Frontend                                                                                                                                                 |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Valute           | `Modules/Finance`, `Entities/Finance`, `Configurations/Finance`, `CurrenciesController`, `CurrencyConverter`, `FrankfurterExchangeRateProvider`, registracije u DI, seed | `core/services/currency`, `api-services/currencies`, `public/converter`, `admin/finance`, izbor valute u headeru; `\| money` zamijenite sa `\| currency` |
+| Promocije        | `Modules/Catalog/Promotions`, `PromotionEntity`, konfiguracija, `PromotionsController`, seed                                                                             | `admin/catalogs/promotions`, `api-services/promotions`, `promotions-carousel`                                                                            |
+| Korpa i checkout | – (koristi `POST /Orders`)                                                                                                                                               | `core/services/cart`, `public/cart-page`, `public/checkout`, `cart-items`, ikona korpe u headeru                                                         |
+| Redis            | `Abstractions/Caching`, `Infrastructure/Caching`, paket `Microsoft.Extensions.Caching.StackExchangeRedis`                                                                | –                                                                                                                                                        |
 
 Uz svaki obrisani entitet uklonite i njegov `DbSet` u `IAppDbContext`/`DatabaseContext`, rute, stavke menija i prevode (`bs.json` i `en.json`).
 
