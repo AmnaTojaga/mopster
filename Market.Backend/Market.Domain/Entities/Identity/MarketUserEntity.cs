@@ -20,6 +20,11 @@ public sealed class MarketUserEntity : BaseEntity
     /// </summary>
     public string? City { get; set; }
 
+    /// <summary>
+    /// Contact phone. (optional)
+    /// </summary>
+    public string? Phone { get; set; }
+
     public bool IsAdmin { get; set; }
     public bool IsManager { get; set; }
     public bool IsEmployee { get; set; }
@@ -44,5 +49,7 @@ public sealed class MarketUserEntity : BaseEntity
         public const int AddressMaxLength = 200;
 
         public const int CityMaxLength = 100;
+
+        public const int PhoneMaxLength = 30;
     }
 }
