@@ -11,3 +11,5 @@ global using System.Text.Json.Serialization;
 global using Market.Application.Common.Exceptions;
 global using Market.Domain.Entities.Identity;
 global using Microsoft.AspNetCore.Identity;
+
+global using Market.Domain.Entities.Cleaning;
