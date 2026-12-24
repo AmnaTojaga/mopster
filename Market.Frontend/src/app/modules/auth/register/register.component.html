@@ -8,8 +8,8 @@
 
   <div class="auth-content">
     <div class="auth-brand">
-      <mat-icon class="brand-icon">storefront</mat-icon>
-      <h1 class="brand-name">FIT Market</h1>
+      <mat-icon class="brand-icon">cleaning_services</mat-icon>
+      <h1 class="brand-name">Mopster</h1>
       <p class="brand-tagline">{{ 'AUTH.REGISTER.TAGLINE' | translate }}</p>
     </div>
 
@@ -51,10 +51,17 @@
 
           <mat-form-field appearance="outline" class="full-width">
             <mat-label>{{ 'ACCOUNT.FIELDS.PASSWORD' | translate }}</mat-label>
-            <input matInput formControlName="password" type="password" autocomplete="new-password" />
+            <input
+              matInput
+              formControlName="password"
+              type="password"
+              autocomplete="new-password"
+            />
             <mat-icon matPrefix>lock</mat-icon>
             <!-- isto pravilo kao na backendu (AppValidators.password) -->
-            <mat-hint>{{ 'ACCOUNT.FIELDS.PASSWORD_HINT' | translate: { min: passwordMinLength } }}</mat-hint>
+            <mat-hint>{{
+              'ACCOUNT.FIELDS.PASSWORD_HINT' | translate: { min: passwordMinLength }
+            }}</mat-hint>
             <mat-error><app-fit-field-error [control]="form.controls.password" /></mat-error>
           </mat-form-field>
 
@@ -118,7 +125,9 @@
           <!-- preserve: ?returnUrl ostaje i ako se korisnik vrati na prijavu -->
           <div class="auth-prompt">
             <span>{{ 'AUTH.REGISTER.HAVE_ACCOUNT' | translate }}</span>
-            <a routerLink="/auth/login" queryParamsHandling="preserve">{{ 'AUTH.REGISTER.LOGIN' | translate }}</a>
+            <a routerLink="/auth/login" queryParamsHandling="preserve">{{
+              'AUTH.REGISTER.LOGIN' | translate
+            }}</a>
           </div>
         </form>
       </mat-card-content>

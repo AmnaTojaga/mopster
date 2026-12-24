@@ -1,21 +1,16 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import {FitPaginatorBarComponent} from './components/fit-paginator-bar/fit-paginator-bar.component';
-import {materialModules} from './material-modules';
-import {FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {TranslatePipe} from '@ngx-translate/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
+import { materialModules } from './material-modules';
+import { DialogHelperService } from './services/dialog-helper.service';
+import { FitPaginatorBarComponent } from './components/fit-paginator-bar/fit-paginator-bar.component';
 import { FitConfirmDialogComponent } from './components/fit-confirm-dialog/fit-confirm-dialog.component';
-import {DialogHelperService} from './services/dialog-helper.service';
 import { FitLoadingBarComponent } from './components/fit-loading-bar/fit-loading-bar.component';
 import { FitTableSkeletonComponent } from './components/fit-table-skeleton/fit-table-skeleton.component';
 import { FitFieldErrorComponent } from './components/fit-field-error/fit-field-error.component';
-import { CurrencySelectorComponent } from './components/currency-selector/currency-selector.component';
 import { StoreHeaderComponent } from './components/store-header/store-header.component';
-import { MoneyPipe } from './pipes/money.pipe';
-import { ApiUrlPipe } from './pipes/api-url.pipe';
-
-
 
 @NgModule({
   declarations: [
@@ -24,24 +19,19 @@ import { ApiUrlPipe } from './pipes/api-url.pipe';
     FitLoadingBarComponent,
     FitTableSkeletonComponent,
     FitFieldErrorComponent,
-    CurrencySelectorComponent,
     StoreHeaderComponent,
-    MoneyPipe,
-    ApiUrlPipe
   ],
   imports: [
     CommonModule,
-    // routerLink u StoreHeaderComponent (samo direktive, bez ruta)
+    // routerLink in StoreHeaderComponent (directives only, no routes)
     RouterModule,
     ReactiveFormsModule,
     FormsModule,
     TranslatePipe,
-    ...materialModules
+    ...materialModules,
   ],
-  providers: [
-    DialogHelperService
-  ],
-  exports:[
+  providers: [DialogHelperService],
+  exports: [
     FitPaginatorBarComponent,
     CommonModule,
     ReactiveFormsModule,
@@ -50,11 +40,8 @@ import { ApiUrlPipe } from './pipes/api-url.pipe';
     FitLoadingBarComponent,
     FitTableSkeletonComponent,
     FitFieldErrorComponent,
-    CurrencySelectorComponent,
     StoreHeaderComponent,
-    MoneyPipe,
-    ApiUrlPipe,
-    materialModules
-  ]
+    materialModules,
+  ],
 })
-export class SharedModule { }
+export class SharedModule {}

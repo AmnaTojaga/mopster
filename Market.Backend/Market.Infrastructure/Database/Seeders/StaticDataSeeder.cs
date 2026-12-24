@@ -1,6 +1,4 @@
-﻿using Market.Domain.Entities.Finance;
-
-namespace Market.Infrastructure.Database.Seeders;
+﻿namespace Market.Infrastructure.Database.Seeders;
 
 /// <summary>
 /// Static (reference) data that every environment needs, including production.
@@ -14,33 +12,15 @@ public static class StaticDataSeeder
 
     public static void Seed(ModelBuilder modelBuilder)
     {
-        SeedCurrencies(modelBuilder);
-    }
-
-    /// <summary>
-    /// Currencies and the fixed EUR rate. Rates of the other currencies change every day,
-    /// so they are not reference data: in development they come from <see cref="DynamicDataSeeder"/>,
-    /// otherwise the administrator enters them (or enables the exchange rate provider).
-    /// </summary>
-    private static void SeedCurrencies(ModelBuilder modelBuilder)
-    {
-        modelBuilder.Entity<CurrencyEntity>().HasData(
-            new CurrencyEntity { Id = 1, Code = "BAM", Name = "Konvertibilna marka", Symbol = "KM", DecimalPlaces = 2, IsBase = true, IsEnabled = true, CreatedAtUtc = SeedDateUtc },
-            new CurrencyEntity { Id = 2, Code = "EUR", Name = "Euro", Symbol = "€", DecimalPlaces = 2, IsBase = false, IsEnabled = true, CreatedAtUtc = SeedDateUtc },
-            new CurrencyEntity { Id = 3, Code = "USD", Name = "Američki dolar", Symbol = "$", DecimalPlaces = 2, IsBase = false, IsEnabled = true, CreatedAtUtc = SeedDateUtc },
-            new CurrencyEntity { Id = 4, Code = "CHF", Name = "Švicarski franak", Symbol = "CHF", DecimalPlaces = 2, IsBase = false, IsEnabled = true, CreatedAtUtc = SeedDateUtc },
-            new CurrencyEntity { Id = 5, Code = "GBP", Name = "Britanska funta", Symbol = "£", DecimalPlaces = 2, IsBase = false, IsEnabled = true, CreatedAtUtc = SeedDateUtc },
-            new CurrencyEntity { Id = 6, Code = "RSD", Name = "Srpski dinar", Symbol = "RSD", DecimalPlaces = 2, IsBase = false, IsEnabled = true, CreatedAtUtc = SeedDateUtc });
-
-        // The KM has been pegged to the euro since 1999 (currency board): 1 EUR = 1.95583 KM.
-        modelBuilder.Entity<ExchangeRateEntity>().HasData(
-            new ExchangeRateEntity
+        // The application has exactly one row of settings; the administrator edits it on the Settings screen.
+        modelBuilder.Entity<AppSettingsEntity>().HasData(
+            new AppSettingsEntity
             {
-                Id = 1,
-                CurrencyId = 2,
-                RateToBase = ExchangeRateEntity.EurRateToBam,
-                ValidFromUtc = new DateTime(1999, 1, 1, 0, 0, 0, DateTimeKind.Utc),
-                Source = "CBBiH (fiksni kurs)",
+                Id = AppSettingsEntity.SingletonId,
+                WorkDayStart = new TimeOnly(8, 0),
+                WorkDayEnd = new TimeOnly(16, 0),
+                MinNoticeHours = 24,
+                DefaultTheme = ThemeType.Light,
                 CreatedAtUtc = SeedDateUtc
             });
     }
